@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ready Codes / الأكواد الجاهزة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+body { font-family: 'Cairo', sans-serif; margin:0; padding:0; background: linear-gradient(135deg,#1e3c72,#2a5298); color:#fff; }
+nav { background: rgba(0,0,0,0.6); display:flex; justify-content:center; padding:10px 0; position:sticky; top:0; }
+nav a { color:#ffd700; margin:0 15px; text-decoration:none; font-weight:bold; font-size:1.1em; transition:0.3s; }
+nav a:hover { color:#fff; text-shadow:1px 1px 5px #000; }
+header { text-align:center; padding:50px 20px; background: rgba(0,0,0,0.3);}
+header h1 { font-size:2.5em; text-shadow:2px 2px 8px #000;}
+header p { font-size:1.1em;}
+section { max-width:1000px; margin:40px auto; padding:20px; background: rgba(255,255,255,0.05); border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+h2 { text-align:center; margin-bottom:20px; font-size:2em; color:#ffd700; text-shadow:1px 1px 5px #000;}
+.code-box { background: rgba(0,0,0,0.2); padding:20px; border-radius:10px; margin-bottom:30px; box-shadow:0 5px 20px rgba(0,0,0,0.4); font-size:1.1em; line-height:1.6;}
+pre { background: rgba(0,0,0,0.3); padding:15px; border-radius:10px; overflow-x:auto;}
+footer { text-align:center; padding:30px 20px; color:#ffd700; font-weight:bold; text-shadow:1px 1px 5px #000;}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html">Ready Codes / الأكواد الجاهزة</a>
+<a href="definitions.html">Definitions / التعاريف</a>
+<a href="quiz.html">Quiz / اختبار</a>
+</nav>
+
+<header>
+<h1>Ready Codes / الأكواد الجاهزة</h1>
+<p>Basic C++ examples with explanations / أمثلة C++ الأساسية مع شرح</p>
+</header>
+
+<section>
+
+<!-- 1. Variables & Operations -->
+<h2>Variables & Basic Operations / المتغيرات والعمليات الأساسية</h2>
+<div class="code-box">
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5;
+    int b = 3;
+    cout &lt;&lt; "a + b = " &lt;&lt; a+b &lt;&lt; endl;
+    cout &lt;&lt; "a - b = " &lt;&lt; a-b &lt;&lt; endl;
+    cout &lt;&lt; "a * b = " &lt;&lt; a*b &lt;&lt; endl;
+    cout &lt;&lt; "a / b = " &lt;&lt; a/b &lt;&lt; endl;
+    cout &lt;&lt; "a % b = " &lt;&lt; a%b &lt;&lt; endl;
+    a++; b--;
+    cout &lt;&lt; "a after a++: " &lt;&lt; a &lt;&lt; ", b after b--: " &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<p>Explanation / الشرح: Shows variable declaration, arithmetic, increment/decrement / يوضح تعريف المتغيرات، العمليات الحسابية، الزيادة والنقصان</p>
+</div>
+
+<!-- 2. If-Else -->
+<h2>If-Else Statements / الجمل الشرطية</h2>
+<div class="code-box">
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num = 7;
+    if(num % 2 == 0)
+        cout &lt;&lt; "Even / زوجي" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "Odd / فردي" &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<p>Explanation / الشرح: Conditional logic / المنطق الشرطي</p>
+</div>
+
+<!-- 3. Switch -->
+<h2>Switch Statement / جملة Switch</h2>
+<div class="code-box">
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int day = 3;
+    switch(day) {
+        case 1: cout &lt;&lt; "Monday / الاثنين"; break;
+        case 2: cout &lt;&lt; "Tuesday / الثلاثاء"; break;
+        case 3: cout &lt;&lt; "Wednesday / الأربعاء"; break;
+        default: cout &lt;&lt; "Other day / يوم آخر"; break;
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<p>Explanation / الشرح: Demonstrates switch-case statement / يوضح استخدام switch-case</p>
+</div>
+
+<!-- 4. Loops -->
+<h2>Loops / الحلقات</h2>
+<div class="code-box">
+<pre>
+// For loop / حلقة for
+for(int i=1;i&lt;=5;i++) cout &lt;&lt; i &lt;&lt; " ";
+cout &lt;&lt; endl;
+
+// While loop / حلقة while
+int i=1;
+while(i&lt;=5){ cout &lt;&lt; i &lt;&lt; " "; i++; }
+cout &lt;&lt; endl;
+
+// Do-while loop / حلقة do-while
+int j=1;
+do { cout &lt;&lt; j &lt;&lt; " "; j++; } while(j&lt;=5);
+cout &lt;&lt; endl;
+</pre>
+<p>Explanation / الشرح: Demonstrates all basic loops / يوضح جميع الحلقات الأساسية</p>
+</div>
+
+<!-- 5. Functions -->
+<h2>Functions / الدوال</h2>
+<div class="code-box">
+<pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+int add(int x,int y){
+    return x+y;
+}
+
+int main(){
+    int result = add(5,3);
+    cout &lt;&lt; "Sum: " &lt;&lt; result &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<p>Explanation / الشرح: Declaring and using a function / تعريف واستخدام دالة</p>
+</div>
+
+<!-- 6. Math Operations / دوال رياضية -->
+<h2>Math Functions / دوال رياضية</h2>
+<div class="code-box">
+<pre>
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main(){
+    double num = 9.0;
+    cout &lt;&lt; "sqrt(9) = " &lt;&lt; sqrt(num) &lt;&lt; endl;
+    cout &lt;&lt; "pow(2,3) = " &lt;&lt; pow(2,3) &lt;&lt; endl;
+    cout &lt;&lt; "abs(-5) = " &lt;&lt; abs(-5) &lt;&lt; endl;
+    cout &lt;&lt; "ceil(4.2) = " &lt;&lt; ceil(4.2) &lt;&lt; endl;
+    cout &lt;&lt; "floor(4.8) = " &lt;&lt; floor(4.8) &lt;&lt; endl;
+    return 0;
+}
+</pre>
+<p>Explanation / الشرح: Using C++ math functions / استخدام الدوال الرياضية في C++</p>
+</div>
+
+</section>
+
+<footer>
+© 2025 copyright by PRO16
+</footer>
+
+</body>
+</html>

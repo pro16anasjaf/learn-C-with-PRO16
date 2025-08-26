@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definitions / التعاريف</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+body { font-family: 'Cairo', sans-serif; margin:0; padding:0; background: linear-gradient(135deg,#1e3c72,#2a5298); color:#fff; }
+nav { background: rgba(0,0,0,0.6); display:flex; justify-content:center; padding:10px 0; position:sticky; top:0; }
+nav a { color:#ffd700; margin:0 15px; text-decoration:none; font-weight:bold; font-size:1.1em; transition:0.3s; }
+nav a:hover { color:#fff; text-shadow:1px 1px 5px #000; }
+header { text-align:center; padding:50px 20px; background: rgba(0,0,0,0.3);}
+header h1 { font-size:2.5em; text-shadow:2px 2px 8px #000;}
+header p { font-size:1.1em;}
+section { max-width:1000px; margin:40px auto; padding:20px; background: rgba(255,255,255,0.05); border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+h2 { text-align:center; margin-bottom:20px; font-size:2em; color:#ffd700; text-shadow:1px 1px 5px #000;}
+.definition-box { background: rgba(0,0,0,0.2); padding:20px; border-radius:10px; margin-bottom:30px; box-shadow:0 5px 20px rgba(0,0,0,0.4); font-size:1.1em; line-height:1.6;}
+.definition-box b { color:#ffd700;}
+footer { text-align:center; padding:30px 20px; color:#ffd700; font-weight:bold; text-shadow:1px 1px 5px #000;}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html">Ready Codes / الأكواد الجاهزة</a>
+<a href="definitions.html">Definitions / التعاريف</a>
+<a href="quiz.html">Quiz / اختبار</a>
+</nav>
+
+<header>
+<h1>Definitions / التعاريف</h1>
+<p>All basic C++ concepts explained / جميع مفاهيم C++ الأساسية مشروحة</p>
+</header>
+
+<section>
+
+<!-- Variables -->
+<div class="definition-box">
+<b>Variable / المتغير:</b> A storage in memory to hold data. / مساحة في الذاكرة لتخزين البيانات.
+</div>
+
+<div class="definition-box">
+<b>Data Types / أنواع البيانات:</b> 
+<ul>
+<li><b>int:</b> integer numbers / أعداد صحيحة</li>
+<li><b>double:</b> decimal numbers / أعداد عشرية</li>
+<li><b>char:</b> single character / حرف واحد</li>
+<li><b>bool:</b> true or false / صحيح أو خطأ</li>
+<li><b>string:</b> sequence of characters / سلسلة أحرف</li>
+</ul>
+</div>
+
+<!-- Pointers & References -->
+<div class="definition-box">
+<b>Pointer / المؤشر:</b> A variable storing the memory address of another variable. / متغير يخزن عنوان متغير آخر.
+</div>
+
+<div class="definition-box">
+<b>Reference / المرجع:</b> An alias for an existing variable. / اسم آخر لمتغير موجود.
+</div>
+
+<!-- Loops -->
+<div class="definition-box">
+<b>Loops / الحلقات:</b> Used to repeat code multiple times. / تستخدم لتكرار الكود عدة مرات.
+<ul>
+<li><b>for:</b> loop with known iterations / حلقة بعدد تكرارات معروف</li>
+<li><b>while:</b> loop with condition / حلقة بشرط معين</li>
+<li><b>do-while:</b> loop executes at least once / حلقة تنفذ مرة على الأقل</li>
+</ul>
+</div>
+
+<!-- Conditional Statements -->
+<div class="definition-box">
+<b>If-Else / الشروط:</b> Execute code based on a condition. / تنفيذ الكود بناءً على شرط.
+</div>
+
+<div class="definition-box">
+<b>Switch / اختيار متعدد:</b> Select one option from many. / اختيار خيار واحد من عدة خيارات.
+</div>
+
+<!-- Functions -->
+<div class="definition-box">
+<b>Function / الدالة:</b> A reusable block of code that may return a value. / قطعة كود قابلة لإعادة الاستخدام وقد ترجع قيمة.
+</div>
+
+<!-- Libraries -->
+<div class="definition-box">
+<b>Header / مكتبة:</b> A file containing definitions for functions and objects. / ملف يحتوي على تعريفات الدوال والكائنات.
+<ul>
+<li><b>iostream:</b> for input/output / لإدخال وإخراج البيانات</li>
+<li><b>cmath:</b> for math functions / للعمليات الرياضية</li>
+</ul>
+</div>
+
+<!-- OOP Concepts -->
+<div class="definition-box">
+<b>Class / كلاس:</b> A blueprint for creating objects. / قالب لإنشاء كائنات.
+</div>
+
+<div class="definition-box">
+<b>Object / كائن:</b> An instance of a class. / نسخة من كلاس.
+</div>
+
+<div class="definition-box">
+<b>Inheritance / الوراثة:</b> A class can inherit properties and methods from another class. / الكلاس يمكن أن يرث خصائص ودوال من كلاس آخر.
+</div>
+
+<!-- C vs C++ -->
+<div class="definition-box">
+<b>Difference between C and C++ / الفرق بين C و C++:</b>
+<table border="1" cellpadding="5" cellspacing="0" style="width:100%; color:#fff;">
+<tr><th>C</th><th>C++</th></tr>
+<tr><td>Procedural programming / برمجة إجرائية</td><td>Supports OOP / تدعم البرمجة الكائنية</td></tr>
+<tr><td>No classes / لا يوجد كلاس</td><td>Supports classes / تدعم الكلاس</td></tr>
+<tr><td>Less abstraction / أقل تجريد</td><td>Higher abstraction / تجريد أعلى</td></tr>
+<tr><td>Cannot overload functions / لا يمكن التحميل الزائد للدوال</td><td>Function overloading possible / يمكن التحميل الزائد للدوال</td></tr>
+<tr><td>Limited standard library / مكتبة محدودة</td><td>Rich standard library / مكتبة قياسية غنية</td></tr>
+</table>
+</div>
+
+</section>
+
+<footer>
+© 2025 copyright by PRO16
+</footer>
+
+</body>
+</html>

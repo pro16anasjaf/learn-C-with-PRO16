@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz / اختبار</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+body { font-family: 'Cairo', sans-serif; margin:0; padding:0; background: linear-gradient(135deg,#1e3c72,#2a5298); color:#fff; }
+nav { background: rgba(0,0,0,0.6); display:flex; justify-content:center; padding:10px 0; position:sticky; top:0; }
+nav a { color:#ffd700; margin:0 15px; text-decoration:none; font-weight:bold; font-size:1.1em; transition:0.3s; }
+nav a:hover { color:#fff; text-shadow:1px 1px 5px #000; }
+header { text-align:center; padding:50px 20px; background: rgba(0,0,0,0.3);}
+header h1 { font-size:2.5em; text-shadow:2px 2px 8px #000;}
+header p { font-size:1.1em;}
+section { max-width:800px; margin:40px auto; padding:20px; background: rgba(255,255,255,0.05); border-radius:15px; box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+h2 { text-align:center; margin-bottom:30px; font-size:2em; color:#ffd700; text-shadow:1px 1px 5px #000;}
+.quiz-question { margin-bottom:20px; font-size:1.2em; line-height:1.6; }
+button { padding:10px 20px; background:#ffd700; color:#000; font-weight:bold; border:none; border-radius:5px; cursor:pointer;}
+button:hover { background:#fff; color:#000;}
+#result { margin-top:20px; font-size:1.2em; text-align:center; background: rgba(0,0,0,0.2); padding:20px; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.4);}
+footer { text-align:center; padding:30px 20px; color:#ffd700; font-weight:bold; text-shadow:1px 1px 5px #000;}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html">Ready Codes / الأكواد الجاهزة</a>
+<a href="definitions.html">Definitions / التعاريف</a>
+<a href="quiz.html">Quiz / اختبار</a>
+</nav>
+
+<header>
+<h1>Quiz / اختبار</h1>
+<p>Test your C++ knowledge / اختبر معلوماتك في C++</p>
+</header>
+
+<section>
+<h2>Answer the questions / أجب على الأسئلة</h2>
+
+<div id="quizContainer"></div>
+
+<button onclick="submitAnswer()">Submit / إرسال</button>
+
+<div id="result"></div>
+</section>
+
+<footer>
+© 2025 copyright by PRO16
+</footer>
+
+<script>
+const questions = [
+    {question:"Which language supports OOP? / أي لغة تدعم البرمجة الكائنية؟", options:["C++","C"], answer:"C++", explanation:"C++ supports Object-Oriented Programming, C does not. / C++ تدعم البرمجة الكائنية، C لا."},
+    {question:"What is a variable? / ما هو المتغير؟", options:["A storage for data / مساحة لتخزين البيانات","A loop / حلقة"], answer:"A storage for data / مساحة لتخزين البيانات", explanation:"Stores data in memory / يخزن البيانات في الذاكرة"},
+    {question:"Which statement checks condition? / أي جملة تستخدم للتحقق من شرط؟", options:["if / else","for loop / حلقة for"], answer:"if / else", explanation:"if/else executes conditionally / if/else تنفذ شرطياً"},
+    {question:"Which loop runs at least once? / أي حلقة تعمل مرة واحدة على الأقل؟", options:["do-while","while"], answer:"do-while", explanation:"do-while executes at least once / do-while تنفذ مرة واحدة على الأقل"},
+    {question:"How to increment a variable by 1? / كيف تزيد متغير بمقدار 1؟", options:["a++","a--"], answer:"a++", explanation:"a++ increments by 1 / a++ يزيد المتغير بمقدار 1"},
+    {question:"How to subtract 1 from a variable? / كيف تنقص متغير بمقدار 1؟", options:["a++","a--"], answer:"a--", explanation:"a-- decrements by 1 / a-- ينقص المتغير بمقدار 1"},
+    {question:"Which operator is for multiplication? / أي عامل للضرب؟", options:["*","+","-"], answer:"*", explanation:"* multiplies two numbers / * يضرب رقمين"},
+    {question:"Which operator gives remainder? / أي عامل يعطي الباقي؟", options:["%","/"], answer:"%", explanation:"% gives remainder / % يعطي باقي القسمة"},
+    {question:"Which function returns square root? / أي دالة تعطي الجذر التربيعي؟", options:["sqrt","pow"], answer:"sqrt", explanation:"sqrt(x) returns square root / sqrt(x) يعطي الجذر التربيعي"},
+    {question:"Which function computes power? / أي دالة لحساب الأس؟", options:["pow","sqrt"], answer:"pow", explanation:"pow(x,y) returns x^y / pow(x,y) يعطي x مرفوع y"},
+    {question:"Which loop is used when number of iterations known? / أي حلقة تستخدم عند معرفة عدد التكرارات؟", options:["for","while"], answer:"for", explanation:"for loop repeats fixed times / حلقة for تكرر عدد ثابت من المرات"},
+    {question:"Which loop is condition-controlled? / أي حلقة تتحكم بها شرط؟", options:["while","for"], answer:"while", explanation:"while loop repeats until condition false / حلقة while تكرر حتى يصبح الشرط خاطئ"},
+    {question:"Which statement executes one of many options? / أي جملة تختار بين عدة خيارات؟", options:["switch","if"], answer:"switch", explanation:"switch selects among multiple options / switch تختار بين عدة خيارات"},
+    {question:"How to declare a function returning int? / كيف تعلن دالة ترجع int؟", options:["int f()","void f()"], answer:"int f()", explanation:"int f() declares a function returning int / int f() تعلن دالة ترجع int"},
+    {question:"Which header is needed for math functions? / أي مكتبة للعمليات الرياضية؟", options:["<cmath>","<iostream>"], answer:"<cmath>", explanation:"<cmath> is for math functions / <cmath> للعمليات الرياضية"},
+    {question:"How to get absolute value? / أي دالة للقيمة المطلقة؟", options:["abs","sqrt"], answer:"abs", explanation:"abs(x) returns absolute / abs(x) تعطي القيمة المطلقة"},
+    {question:"Which keyword defines integer? / أي كلمة لتحديد عدد صحيح؟", options:["int","double"], answer:"int", explanation:"int defines integer / int لتحديد عدد صحيح"},
+    {question:"Which keyword defines decimal? / أي كلمة لتحديد عشري؟", options:["double","int"], answer:"double", explanation:"double defines decimal / double لتحديد عشري"},
+    {question:"Which keyword defines character? / أي كلمة لتحديد حرف؟", options:["char","string"], answer:"char", explanation:"char defines character / char لتحديد حرف"},
+    {question:"Which loop can be infinite? / أي حلقة يمكن أن تكون لا نهائية؟", options:["while(true)","for(int i=0;i<5;i++)"], answer:"while(true)", explanation:"while(true) loops forever / while(true) تدور إلى الأبد"},
+    {question:"Which operator is for division? / أي عامل للقسمة؟", options:["/","*"], answer:"/", explanation:"/ divides numbers / / للقسمة"},
+    {question:"Which statement checks multiple conditions? / أي جملة تتحقق من عدة شروط؟", options:["if-else if","switch"], answer:"if-else if", explanation:"if-else if checks multiple conditions / if-else if تتحقق من عدة شروط"},
+    {question:"Which operator adds and assigns? / أي عامل للجمع والإسناد؟", options:["+=","-="], answer:"+=", explanation:"a += b adds b to a / a += b يضيف b إلى a"},
+    {question:"Which operator multiplies and assigns? / أي عامل للضرب والإسناد؟", options:["*=","+="], answer:"*=", explanation:"a *= b multiplies and assigns / a *= b يضرب ثم يسند"},
+    {question:"Which operator decrements by 1? / أي عامل ينقص بمقدار 1؟", options:["--","++"], answer:"--", explanation:"a-- decreases by 1 / a-- ينقص بمقدار 1"}
+];
+
+let currentQuestion = 0; // بداية السؤال
+
+function loadQuestion() {
+    // اختيار سؤال عشوائي من المصفوفة
+    currentQuestion = Math.floor(Math.random() * questions.length);
+    const q = questions[currentQuestion];
+    let html = '<div class="quiz-question"><p>'+q.question+'</p>';
+    q.options.forEach((opt,i)=>{
+        html += `<input type="radio" name="option" value="${opt}" id="opt${i}"> <label for="opt${i}">${opt}</label><br>`;
+    });
+    html += '</div>';
+    document.getElementById('quizContainer').innerHTML = html;
+    document.getElementById('result').innerHTML = '';
+}
+
+function submitAnswer(){
+    const selected = document.querySelector('input[name="option"]:checked');
+    if(!selected){ alert("Please select an answer / اختر إجابة"); return; }
+    const q = questions[currentQuestion];
+    if(selected.value === q.answer){
+        document.getElementById('result').innerHTML = "<b>Correct! / صحيح!</b><br>"+q.explanation;
+    } else {
+        document.getElementById('result').innerHTML = "<b>Wrong / خاطئ</b><br>"+q.explanation;
+    }
+    // بعد 2 ثانية ننتقل لسؤال جديد
+    setTimeout(loadQuestion,2000);
+}
+
+// تحميل السؤال الأول
+loadQuestion();
+</script>
+
+</body>
+</html>
